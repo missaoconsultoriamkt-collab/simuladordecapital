@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de Capital - Seguro de Vida</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- container HTML -->
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <h1>Simulador de Capital - Seguro de Vida</h1>
+        <p>Este simulador é baseado nas seguintes premissas:<br>
+          a) <strong>Total de despesas mensais</strong>.<br>
+          b) <strong>Tempo</strong> que você deseja que o seguro de vida mantenha o padrão de vida da família na sua ausência.
+        </p>
+        <p class="subtle">Como preencher: Inclua na coluna <strong>Valor mensal</strong> o valor correspondente à sua despesa mensal para cada item descrito ao lado. (Se não tiver determinada despesa, deixe em branco). Logo abaixo, informe o <strong>período em anos</strong> que você deseja manter o padrão de vida da família. </p>
+      </div>
+
+      <div class="grid">
+        <!-- Coluna esquerda: Tabela de despesas -->
+        <div>
+          <div class="tools">
+            <button id="addRowBtn" class="btn">➕ Adicionar linha</button>
+            <button id="clearBtn" class="btn danger">🧹 Limpar tabela</button>
+            <span class="pill right">Soma automática ativada</span>
+          </div>
+
+          <div class="table-wrap">
+            <table id="editableTable">
+              <thead>
+                <tr>
+                  <th>Despesa</th>
+                  <th>Valor mensal (R$)</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+              <tfoot>
+                <tr>
+                  <td>Total de despesas mensais</td>
+                  <td id="grandTotal" class="total">R$ 0,00</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Coluna direita: Parâmetros e Resultado -->
+        <div class="panel">
+          <label for="anos">TEMPO EM ANOS</label>
+          <input id="anos" type="number" min="0" step="1" placeholder="Ex.: 10">
+          <p>Fórmula aplicada: <em>Capital = Total × Anos × 12</em></p>
+
+          <div>
+            <div>Valor ideal do seguro (capital segurado)</div>
+            <div id="capital" class="result">R$ 0,00</div>
+            <div id="observacao"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
